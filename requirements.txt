@@ -4,7 +4,7 @@
 #   poetry export --without-hashes -o requirements.txt
 
 # Core ML
-torch==2.14.1
+torch==2.14.0  # vllm 0.34.0 requires exactly this version
 
 # HuggingFace ecosystem
 transformers==5.19.0
@@ -17,6 +17,11 @@ numpy==2.5.3
 pandas==3.0.6
 scikit-learn==1.9.1
 matplotlib==3.11.2
+
+# Serving engine (speculative_decoding_eagle.ipynb, section 2). Linux + NVIDIA GPU
+# only. Compiles Triton kernels at start-up, which needs the Python headers:
+#   sudo apt update && sudo apt install -y python3.12-dev build-essential
+vllm==0.34.0; sys_platform == "linux"
 
 # Notebook
 ipykernel==7.4.0
